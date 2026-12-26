@@ -58,7 +58,7 @@ public class Student
 		return studentID;
 	}
 	
-									// set courseID
+									// set course
 	public void setCourse(String course)
 	{
 		this.course = course;

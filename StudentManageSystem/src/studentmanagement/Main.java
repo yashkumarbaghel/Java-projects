@@ -1,21 +1,63 @@
 package studentmanagement;
 
+import java.util.Scanner;
+
 public class Main {
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 		
-		Student student1 = new Student("Yash", 24, "26162194", "Computer Science");
-		Student student2 = new Student("Alice", 22, "26162198", "Computer Science");
-		
-		student1.displayDetails();
-		student2.displayDetails();
-		
-		student1.setAge(25);
-		student1.setCourse("Software Engineering");
-		
-		System.out.println(student1.getStudentSummary());
-		System.out.println("Age next year: " + student1.getAge());
-	}
+		Scanner scnr = new Scanner(System.in);
+		int operation;
+		Student student1 = null;
+ do {
+		System.out.println("Select operation: ");
+		System.out.println("1)Add student ");
+		System.out.println("2)Show student details ");
+		System.out.println("3)Exit ");
+		operation = scnr.nextInt();
+		scnr.nextLine();
 
+     if (operation > 0 && operation < 3)
+	  {
+    	 if (operation == 1)
+    	 {
+		System.out.print("Enter name: ");
+		String name = scnr.nextLine();
+		
+		System.out.print("Enter age: ");
+		int age = scnr.nextInt();
+		scnr.nextLine();
+		
+		System.out.print("Enter studentID: ");
+		String studentID = scnr.nextLine();
+		
+		System.out.print("Enter course: ");
+		String course = scnr.nextLine();
+		
+		student1 = new Student(name, age, studentID, course);
+    	 }
+    	 else if (operation == 2)
+    	 {
+    		 if (student1 != null) 
+    		 {
+    			 student1.displayDetails();
+    		 }
+    		 else
+    		 {
+    			 System.out.println("No student info to display.");
+    		 }
+		 
+	    } else if (operation != 3)
+	  {
+		  System.err.println("Invalid operation.");
+	  }
+	}
+  }while (operation != 3); 
+	System.out.println("Application closed. ");
+
+		scnr.close();
+	}
+	
 }
+
