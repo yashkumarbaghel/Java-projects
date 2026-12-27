@@ -6,6 +6,13 @@ public class Main {
 		// TODO Auto-generated method stub
 		Scanner scnr = new Scanner(System.in);
 		int option;
+		String name;
+		String bookID;
+		String author;
+		String category;
+		double price;
+		boolean isavailable;
+		Book book1 = null;
 		System.out.println("Welcome to Library Management System! ");
 		do {
 			System.out.println("1. Add New Book ");
@@ -22,12 +29,29 @@ public class Main {
 				switch(option)
 				{
 				case 1:
-				{
+				{	
+					System.out.println("Name: ");
+					name = scnr.nextLine();
+					System.out.println("BookID: ");
+					bookID = scnr.nextLine();
+					System.out.println("Author: ");
+					author = scnr.nextLine();
+					System.out.println("Category: ");
+					category = scnr.nextLine();
+					System.out.println("Price: ");
+					price = scnr.nextDouble();
+					System.out.println("IsAvailable: ");
+					isavailable = scnr.nextBoolean();
 					System.out.println("Book added.");
+					
+					book1 = new Book(name, bookID, author, category, price, isavailable);
+
 				} break;
 				case 2:
 				{
 					System.out.println("option 2 selected ");
+					System.out.println("Book:  " + book1.getName());
+
 				} break;
 				case 3:
 				{
@@ -35,7 +59,11 @@ public class Main {
 				} break;
 				case 4:
 				{
-					System.out.println("option 4 selected ");
+					System.out.println("New name: ");
+					String newname = scnr.nextLine();
+					book1.setName(newname);
+					System.out.println("Name Updated.");
+
 				} break;
 				case 5:
 				{
