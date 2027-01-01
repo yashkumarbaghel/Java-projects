@@ -1,5 +1,6 @@
 package librarymanagement;
 import java.util.Scanner;
+import java.util.ArrayList;
 public class Main {
 
 	public static void main(String[] args) {
@@ -12,7 +13,8 @@ public class Main {
 		String category;
 		double price;
 		boolean isavailable;
-		Book book = null;
+		ArrayList<Book> books = new ArrayList<>();
+		
 		System.out.println("Welcome to Library Management System! ");
 		do {
 			System.out.println("1. Add New Book ");
@@ -38,22 +40,59 @@ public class Main {
 					author = scnr.nextLine();
 					System.out.println("Category: ");
 					category = scnr.nextLine();
-					System.out.println("Price: ");
-					price = scnr.nextDouble();
-					scnr.nextLine();
-					System.out.println("IsAvailable(true/false): ");
-					isavailable = scnr.nextBoolean();
-					System.out.println("Book added.");
 					
-					book = new Book(name, bookID, author, category, price, isavailable);
-
+					while (true)
+					{
+						System.out.println("Price: ");
+						if (scnr.hasNextDouble())
+						{
+							price = scnr.nextDouble();
+							scnr.nextLine();
+							break;
+						}
+						else 
+						{
+							System.out.println("Invalid input. Price cannot be string.");
+							scnr.nextLine();
+						}
+					}
+					
+					String input;
+					while (true) {
+						System.out.println("IsAvailable(true/false): ");
+						input = scnr.nextLine().trim();
+						
+						if (input.equalsIgnoreCase("true"))
+						{
+							isavailable = true;
+							break;
+						}
+						else if (input.equalsIgnoreCase("false"))
+						{
+							isavailable = false;
+							break;
+						}
+						else 
+						{
+							System.out.println("Invalid input. Please type 'true' or 'false'.");
+						}
+					} 			
+											// creates new object
+					Book book = new Book(name, bookID, author, category, price, isavailable);
+					books.add(book);		// stores new object
+					
+					System.out.println("Book added.");
 				} break;
 				case 2:
 				{
-					if (book != null)
+					if (!books.isEmpty())
 					{
-					System.out.println("option 2 selected ");
-					System.out.println("Book:  " + book.getName());
+					for (Book book : books)
+					{
+						System.out.println("--------------------");
+						book.displayDetails();
+						System.out.println("--------------------");
+					}
 					}
 					else 
 					{
@@ -62,15 +101,15 @@ public class Main {
 				} break;
 				case 3:
 				{
-					book.displayDetails();
+			//		book.displayDetails();
 				} break;
 				case 4:
 				{	
-					if ( book != null )
+					if (!books.isEmpty() )
 					{
 					System.out.println("New name: ");
 					String newname = scnr.nextLine();
-					book.setName(newname);
+				//	book.setName(newname);
 					System.out.println("Name Updated.");
 					}
 					else 
@@ -81,7 +120,7 @@ public class Main {
 				} break;
 				case 5:
 				{
-					if (book != null)
+					if (books.isEmpty())
 					{
 					System.out.println("option 5 selected ");
 					}
