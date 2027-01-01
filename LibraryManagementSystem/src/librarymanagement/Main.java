@@ -83,6 +83,7 @@ public class Main {
 					
 					System.out.println("Book added.");
 				} break;
+				
 				case 2:
 				{
 					if (!books.isEmpty())
@@ -99,10 +100,36 @@ public class Main {
 						System.out.println("No book has been added.");
 					}
 				} break;
+				
 				case 3:
 				{
-			//		book.displayDetails();
+					if (!books.isEmpty())
+					{
+					System.out.println("Enter BookID to search.");
+					String searchID = scnr.nextLine();
+					
+					boolean found = false;
+					
+					for (Book book : books)
+					{
+						if (book.getBookID().equalsIgnoreCase(searchID))
+					{
+						book.displayDetails();
+						found = true;
+						break;
+					}
+						else
+						{
+							System.out.println("Book not found.");
+						}
+					}
+					}
+					else 
+					{
+						System.out.println("No book added.");
+					}
 				} break;
+				
 				case 4:
 				{	
 					if (!books.isEmpty() )
