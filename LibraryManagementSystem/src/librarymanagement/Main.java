@@ -105,25 +105,26 @@ public class Main {
 				{
 					if (!books.isEmpty())
 					{
-					System.out.println("Enter BookID to search.");
-					String searchID = scnr.nextLine();
+						System.out.println("Enter BookID to search.");
+						String searchID = scnr.nextLine();
 					
-					boolean found = false;
+						boolean found = false;
 					
-					for (Book book : books)
-					{
-						if (book.getBookID().equalsIgnoreCase(searchID))
-					{
-						book.displayDetails();
-						found = true;
-						break;
-					}
-						else
+						for (Book book : books)
+						{
+							if (book.getBookID().equalsIgnoreCase(searchID))
+							{
+								book.displayDetails();
+								found = true;
+								break;
+							}
+						}
+						if (!found)
 						{
 							System.out.println("Book not found.");
 						}
-					}
-					}
+					
+					}	
 					else 
 					{
 						System.out.println("No book added.");
