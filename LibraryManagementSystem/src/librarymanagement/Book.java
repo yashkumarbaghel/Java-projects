@@ -90,5 +90,14 @@ public class Book {
 		this.availability = availability;
 	}
 	
-	
+										// method
+	public void displayDetails()
+	{
+		System.out.println("Name: " + name);
+		System.out.println("BookID: " + bookID);
+		System.out.println("Author: " + author);
+		System.out.println("Category: " + category);
+		System.out.println("Price: " + price);
+		System.out.println("Availability: " + availability);
+	}
 }

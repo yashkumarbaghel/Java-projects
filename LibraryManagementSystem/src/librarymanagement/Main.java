@@ -12,7 +12,7 @@ public class Main {
 		String category;
 		double price;
 		boolean isavailable;
-		Book book1 = null;
+		Book book = null;
 		System.out.println("Welcome to Library Management System! ");
 		do {
 			System.out.println("1. Add New Book ");
@@ -40,34 +40,55 @@ public class Main {
 					category = scnr.nextLine();
 					System.out.println("Price: ");
 					price = scnr.nextDouble();
-					System.out.println("IsAvailable: ");
+					scnr.nextLine();
+					System.out.println("IsAvailable(true/false): ");
 					isavailable = scnr.nextBoolean();
 					System.out.println("Book added.");
 					
-					book1 = new Book(name, bookID, author, category, price, isavailable);
+					book = new Book(name, bookID, author, category, price, isavailable);
 
 				} break;
 				case 2:
 				{
+					if (book != null)
+					{
 					System.out.println("option 2 selected ");
-					System.out.println("Book:  " + book1.getName());
-
+					System.out.println("Book:  " + book.getName());
+					}
+					else 
+					{
+						System.out.println("No book has been added.");
+					}
 				} break;
 				case 3:
 				{
-					System.out.println("option 3 selected ");
+					book.displayDetails();
 				} break;
 				case 4:
-				{
+				{	
+					if ( book != null )
+					{
 					System.out.println("New name: ");
 					String newname = scnr.nextLine();
-					book1.setName(newname);
+					book.setName(newname);
 					System.out.println("Name Updated.");
+					}
+					else 
+					{
+						System.out.println("No book added.");
+					}
 
 				} break;
 				case 5:
 				{
+					if (book != null)
+					{
 					System.out.println("option 5 selected ");
+					}
+					else 
+					{
+						System.out.println("No book added.");
+					}
 				}
 				}
 			}
